@@ -926,6 +926,12 @@ const STAT_COLORS = {
   connection: '#d06890',
   self:       '#50b0a8'
 };
+const STAT_LABELS = {
+  calm: 'vibe',
+  energy: 'social battery',
+  connection: 'friendship',
+  self: 'self-love'
+};
 
 // ─── PENALTIES ────────────────────────────────────────────────────────────────
 const PENALTIES = {
@@ -1591,13 +1597,13 @@ function showHub() {
         <div class="stats-grid">
           ${['calm','energy','connection','self'].map(k => `
             <div class="stat">
-              <span class="stat-label">${k}</span>
+             <span class="stat-label">${STAT_LABELS[k]}</span>
               <span class="stat-value">${Math.round(s[k])}%</span>
               <div class="stat-bar"><div class="stat-bar-fill" style="width:${Math.round(s[k])}%;background:${STAT_COLORS[k]}"></div></div>
             </div>`).join('')}
         </div>
         <div class="cycle-note">
-  these are not scores. they are small signals of what mochi — and maybe you — might need.
+these are not scores. they are small signals of mochi’s vibe, social battery, friendship, and self-love.
 </div>
         <div class="moon-wisdom">${renderIcon(moon.iconKey)} ${moon.wisdom}</div>
         ${showCycle ? `<div class="cycle-note">${cl}<div class="cycle-disclaimer">body notes are general, optional, and not medical advice.</div></div>` : ''}
@@ -1702,7 +1708,7 @@ function showEnv(envKey) {
             <div class="env-mini-emotion">${em.name}</div>
             ${['calm','energy','connection','self'].map(k => `
               <div class="env-mini-row">
-                <span class="env-mini-lbl">${k}</span>
+               <span class="env-mini-lbl">${STAT_LABELS[k]}</span>
                 <div class="env-mini-bar"><div class="env-mini-fill" style="width:${Math.round(s[k])}%;background:${STAT_COLORS[k]}"></div></div>
                 <span class="env-mini-val">${Math.round(s[k])}%</span>
               </div>`).join('')}
